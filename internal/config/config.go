@@ -39,7 +39,7 @@ func DefaultConfig() *Config {
 		ReadTimeout:       30 * time.Second,
 		WriteTimeout:      30 * time.Second,
 		StoreTimeout:      10 * time.Second,
-		RetentionPeriod:   24 * time.Hour,
+		RetentionPeriod:   7 * 24 * time.Hour,
 		RetentionInterval: 15 * time.Minute,
 		RetentionTimeout:  5 * time.Minute,
 		EnableChunking:    true,
