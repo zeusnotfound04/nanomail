@@ -1,8 +1,15 @@
-"use client";
+import type { Metadata } from "next";
 import AnimatedBackground from "@/components/AnimatedBackground";
 
 import Faq from "@/components/FAQ";
 import Navbar from "@/components/Navbar";
+
+export const metadata: Metadata = {
+  title: "Temporary Email FAQ",
+  description:
+    "How NanoMail's disposable email works: using a temp address for verification, who can see an inbox, when mail is deleted, and why you can't send from it.",
+  alternates: { canonical: "/faq" },
+};
 
 export default function Home() {
   return (

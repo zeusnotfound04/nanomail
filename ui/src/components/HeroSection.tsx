@@ -32,6 +32,7 @@ export default function HeroSection() {
         <BrandingTag />
         
         <BlurText
+          as="h1"
           text=" Fast. Private. Disposable. This is NanoMail."
           delay={280}
           animateBy="words"
@@ -47,7 +48,7 @@ export default function HeroSection() {
           suppressHydrationWarning
         >
           <p className="text-sm sm:text-md text-gray-300 mb-6 sm:mb-8 max-w-xl mx-auto" suppressHydrationWarning>
-            Inboxes that exist when you need them. No signups. No tracking. No trace. Just raw, unfiltered access for the internet's underground.
+            Free temporary email inboxes that exist when you need them. No signups. No tracking. No trace. Just raw, unfiltered access for the internet's underground.
           </p>
           
           <div className="space-y-4 sm:space-y-6" suppressHydrationWarning>

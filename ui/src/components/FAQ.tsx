@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useId, useState } from "react";
+import { motion } from "framer-motion";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowDown01Icon } from "@hugeicons/core-free-icons";
 import { cn } from "@/lib/utils";
@@ -14,6 +14,7 @@ interface FAQItemProps {
 
 function FAQItem({ question, answer, index }: FAQItemProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const answerId = useId();
 
   return (
     <motion.div
@@ -35,9 +36,11 @@ function FAQItem({ question, answer, index }: FAQItemProps) {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
+        aria-controls={answerId}
         className="w-full px-6 py-4 flex items-center justify-between gap-4"
       >
-        <h3
+        <h2
           className={cn(
             "text-base font-bold transition-colors duration-200 text-left",
             "text-gray-300",
@@ -45,7 +48,7 @@ function FAQItem({ question, answer, index }: FAQItemProps) {
           )}
         >
           {question}
-        </h3>
+        </h2>
         <motion.div
           animate={{
             rotate: isOpen ? 180 : 0,
@@ -64,61 +67,23 @@ function FAQItem({ question, answer, index }: FAQItemProps) {
           <HugeiconsIcon icon={ArrowDown01Icon} className="h-4 w-4" />
         </motion.div>
       </button>
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{
-              height: "auto",
-              opacity: 1,
-              transition: {
-                height: {
-                  duration: 0.4,
-                  ease: [0.04, 0.62, 0.23, 0.98],
-                },
-                opacity: {
-                  duration: 0.25,
-                  delay: 0.1,
-                },
-              },
-            }}
-            exit={{
-              height: 0,
-              opacity: 0,
-              transition: {
-                height: {
-                  duration: 0.3,
-                  ease: "easeInOut",
-                },
-                opacity: {
-                  duration: 0.25,
-                },
-              },
-            }}
-          >
-            <div className="px-6 pb-4 pt-2">
-              <motion.p
-                initial={{ y: -8, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -8, opacity: 0 }}
-                transition={{
-                  duration: 0.3,
-                  ease: "easeOut",
-                }}
-                className="text-sm text-gray-400 leading-relaxed"
-              >
-                {answer}
-              </motion.p>
-              <motion.div 
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.2, duration: 0.3 }}
-                className="w-full h-[1px] mt-3 bg-gradient-to-r from-transparent via-[#00D8FF]/30 to-transparent"
-              />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Answers stay mounted while collapsed so they are in the server HTML for crawlers. */}
+      <motion.div
+        id={answerId}
+        aria-hidden={!isOpen}
+        initial={false}
+        animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+        transition={{
+          height: { duration: isOpen ? 0.4 : 0.3, ease: [0.04, 0.62, 0.23, 0.98] },
+          opacity: { duration: 0.25, delay: isOpen ? 0.1 : 0 },
+        }}
+        className="overflow-hidden"
+      >
+        <div className="px-6 pb-4 pt-2">
+          <p className="text-sm text-gray-400 leading-relaxed">{answer}</p>
+          <div className="w-full h-[1px] mt-3 bg-gradient-to-r from-transparent via-[#00D8FF]/30 to-transparent" />
+        </div>
+      </motion.div>
     </motion.div>
   );
 }
@@ -181,7 +146,7 @@ function Faq() {
           transition={{ duration: 0.6 }}
           className="max-w-md mx-auto text-center mb-12"
         >
-          <h2 className="text-3xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+          <h1 className="text-3xl font-bold text-white mb-4">Frequently Asked Questions</h1>
           <p className="text-gray-400">Everything you need to know about our temporary email service</p>
         </motion.div>
         

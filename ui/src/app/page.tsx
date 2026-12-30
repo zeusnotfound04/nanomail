@@ -1,10 +1,17 @@
+import type { Metadata } from "next";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import HeroSection from "@/components/HeroSection";
 import Navbar from "@/components/Navbar";
+import StructuredData from "@/components/StructuredData";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (
     <div className="relative overflow-hidden" suppressHydrationWarning>
+      <StructuredData />
       <Navbar />
       
       <main className="relative min-h-screen w-full">
