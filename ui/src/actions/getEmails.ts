@@ -17,38 +17,28 @@ function extractMimeParts(rawEmail: string): { html: string; text: string } {
   
   try {
     const boundaryMatch = rawEmail.match(/boundary=([^\s;]+)/i);
-    console.log('🔧 Manual parser - boundary match:', boundaryMatch);
     
     if (!boundaryMatch) {
-      console.log('❌ No boundary found in email');
       return { html, text };
     }
     
     const boundary = boundaryMatch[1].replace(/['"]/g, '');
-    console.log('🔧 Manual parser - boundary:', boundary);
     
     const parts = rawEmail.split(`--${boundary}`);
-    console.log('🔧 Manual parser - found parts:', parts.length);
     
     for (let i = 0; i < parts.length; i++) {
       const part = parts[i];
-      console.log(`🔧 Part ${i} has text/html:`, part.includes('Content-Type: text/html'));
-      console.log(`🔧 Part ${i} has text/plain:`, part.includes('Content-Type: text/plain'));
       
       if (part.includes('Content-Type: text/html')) {
         const contentMatch = part.match(/Content-Transfer-Encoding: quoted-printable[\r\n]+\s*\r?\n([\s\S]+)$/);
-        console.log('🔧 HTML content match:', !!contentMatch);
         if (contentMatch) {
           html = decodeQuotedPrintable(contentMatch[1].trim());
-          console.log('🔧 Decoded HTML length:', html.length);
         }
       }
       else if (part.includes('Content-Type: text/plain')) {
         const contentMatch = part.match(/Content-Transfer-Encoding: quoted-printable[\r\n]+\s*\r?\n([\s\S]+)$/);
-        console.log('🔧 Text content match:', !!contentMatch);
         if (contentMatch) {
           text = decodeQuotedPrintable(contentMatch[1].trim());
-          console.log('🔧 Decoded text length:', text.length);
         }
       }
     }
@@ -56,7 +46,6 @@ function extractMimeParts(rawEmail: string): { html: string; text: string } {
     console.error('❌ Manual parsing error:', error);
   }
   
-  console.log('🔧 Manual parser result - html:', html.length, 'text:', text.length);
   return { html, text };
 }
 
@@ -118,12 +107,6 @@ export async function searchEmails(rcptQuery: string) {
       }
 
       const output = await Promise.all(emails.map(async (email: PrismaEmail) => {
-        console.log('📦 Database email:', {
-          id: email.id,
-          subject: email.subject,
-          bodyLength: email.body?.length || 0,
-          fullRawBody: email.body,
-        });
         
         let htmlContent = '';
         let textContent = '';
@@ -143,14 +126,6 @@ export async function searchEmails(rcptQuery: string) {
               }
             }
             
-            console.log('✅ Manual parsed email:', {
-              id: email.id,
-              hasHtml: !!htmlContent,
-              hasText: !!textContent,
-              htmlLength: htmlContent.length,
-              textLength: textContent.length,
-              subject: parsedSubject,
-            });
           } else {
             const emailBuffer = Buffer.from(email.body || '', 'utf-8');
             const parsed = await simpleParser(emailBuffer);
@@ -164,13 +139,6 @@ export async function searchEmails(rcptQuery: string) {
             textContent = parsed.text || '';
             parsedSubject = parsed.subject || email.subject || '';
             
-            console.log('✅ Mailparser parsed email:', {
-              id: email.id,
-              hasHtml: !!htmlContent,
-              hasText: !!textContent,
-              htmlLength: htmlContent.length,
-              textLength: textContent.length,
-            });
           }
         } catch (error) {
           console.error('❌ Failed to parse email:', email.id, error);
