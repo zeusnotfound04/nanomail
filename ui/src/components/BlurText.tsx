@@ -8,6 +8,7 @@ const AnimatedSpan = animated.span as React.FC<React.HTMLAttributes<HTMLSpanElem
 
 interface BlurTextProps {
   text?: string;
+  as?: 'p' | 'h1' | 'h2';
   delay?: number;
   className?: string;
   animateBy?: 'words' | 'letters';
@@ -23,6 +24,7 @@ interface BlurTextProps {
 
 const BlurText: React.FC<BlurTextProps> = ({
   text = '',
+  as: Tag = 'p',
   delay = 200,
   className = '',
   animateBy = 'words',
@@ -38,7 +40,7 @@ const BlurText: React.FC<BlurTextProps> = ({
   const elements = animateBy === 'words' ? text.split(' ') : text.split('');
   const [inView, setInView] = useState(false);
   const [animationCompleted, setAnimationCompleted] = useState(false);
-  const ref = useRef<HTMLParagraphElement>(null);
+  const ref = useRef<HTMLHeadingElement & HTMLParagraphElement>(null);
   const animatedCount = useRef(0);
 
   const defaultFrom: Record<string, any> = direction === 'top'
@@ -115,7 +117,7 @@ const BlurText: React.FC<BlurTextProps> = ({
   };
 
   return (
-    <p ref={ref} className={`blur-text ${className} flex flex-wrap justify-center`} suppressHydrationWarning>
+    <Tag ref={ref} className={`blur-text ${className} flex flex-wrap justify-center`} suppressHydrationWarning>
       {isClient ? 
         springs.map((props: any, index : any) => {
           const element = elements[index];
@@ -155,7 +157,7 @@ const BlurText: React.FC<BlurTextProps> = ({
           );
         })
       }
-    </p>
+    </Tag>
   );
 };
 

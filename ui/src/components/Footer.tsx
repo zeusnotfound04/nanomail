@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import React, { useEffect, useState } from "react";
 import { useIsClient } from "@/hooks/useIsClient";
+import { AUTHOR } from "@/lib/site";
 
 const Footer: React.FC = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -107,11 +108,13 @@ const Footer: React.FC = () => {
           }}
         />
         
-        <motion.div 
+        <motion.a 
+          href={AUTHOR.url}
+          target="_blank"
+          rel="author noopener"
           className="text-sm md:text-base font-medium text-white/90 flex items-center justify-center relative z-10 cursor-pointer"
           animate={isHovered ? { letterSpacing: "0.05em" } : { letterSpacing: "0" }}
           transition={{ duration: 0.3 }}
-          onClick={() => window.open('https://zeusnotfound.codes', '_blank')}
         >
           Built by Zeus{" "}
           <motion.span 
@@ -184,7 +187,7 @@ const Footer: React.FC = () => {
               transition={{ duration: 0.8 }}
             />
           </motion.span>
-        </motion.div>
+        </motion.a>
         
         <div className="absolute bottom-0 left-0 right-0 flex justify-center h-0.5 overflow-hidden">
           <AudioBars primaryColor={primaryColor} isHovered={isHovered} />

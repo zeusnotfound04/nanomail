@@ -3,7 +3,7 @@
 # <img src="ui/public/file.svg" width="42" height="42" alt="NanoMail Icon"> N A N O M A I L
 
 <p align="center">
-  <a href="https://nanomail.live"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&duration=3000&pause=1000&center=true&vCenter=true&width=435&lines=FAST.;PRIVATE.;DISPOSABLE.;THIS+IS+NANOMAIL." alt="Typing SVG" /></a>
+  <a href="https://nanomail.in"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&duration=3000&pause=1000&center=true&vCenter=true&width=435&lines=FAST.;PRIVATE.;DISPOSABLE.;THIS+IS+NANOMAIL." alt="Typing SVG" /></a>
 </p>
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12&height=180&section=header&text=Disposable%20Email%20Revolution&fontSize=42&fontAlignY=36&animation=fadeIn&desc=Temporary%20inboxes%20that%20exist%20when%20you%20need%20them.%20No%20signups.%20No%20tracking.%20No%20trace.&descAlignY=58&descSize=18" width="100%"/>
@@ -25,7 +25,7 @@
 <img src="https://i.imgur.com/placeholder-for-animation.gif" width="750px" alt="NanoMail Demo Animation"/>
 
 <p align="center">
-  <a href="https://nanomail.live" target="_blank">
+  <a href="https://nanomail.in" target="_blank">
     <img src="https://img.shields.io/badge/▶️ LIVE DEMO-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo"/>
   </a>
   <a href="#-installation">
